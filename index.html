@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -27,7 +28,7 @@
     background: #ffffff;
   }
 
-  /* ================= 第一页：完整背景图 ================= */
+  /* ================= 第一页：背景图 ================= */
   #page1 {
     position: absolute;
     inset: 0;
@@ -42,17 +43,20 @@
     z-index: 2;
   }
 
-  .poster-bg {
+  .poster-wrap {
     position: relative;
     width: 100%;
     height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    /* 整体稍微往左移，让右侧“命”放大不被裁切 */
+    transform: translateX(-3%);
     transition: transform 1.1s ease;
   }
 
-  .poster-bg img {
+  /* 完整背景图 */
+  .poster-wrap img {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -61,47 +65,30 @@
     user-select: none;
   }
 
-  /* 盖住原图右下角的 @署名 */
-  .cover-old-sign {
-    position: absolute;
-    right: 15.2%;
-    bottom: 35.3%;
-    width: 12.2%;
-    height: 4.8%;
-    background: #ffffff;
-    z-index: 2;
-  }
-
-  /* ================= @秋水剑 悬停效果 ================= */
+  /* ================= @秋水剑 悬停效果（透明感应区） ================= */
   .signature {
     position: absolute;
     right: 15.5%;
-    bottom: 35.5%;
+    bottom: 31.5%;
     z-index: 6;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 5px 16px;
+    padding: 6px 16px;
     font-size: clamp(14px, 2vw, 18px);
     letter-spacing: 1.5px;
-    color: #566054;
+    color: transparent;
 
-    background: linear-gradient(
-      90deg,
-      rgba(188, 196, 186, 0.08) 0%,
-      rgba(182, 190, 180, 0.58) 50%,
-      rgba(188, 196, 186, 0.08) 100%
-    );
-    border-radius: 2px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    background: transparent;
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0);
 
     cursor: pointer;
     overflow: hidden;
-
     transition: transform 150ms ease-out, box-shadow 150ms ease-out;
   }
 
+  /* 悬停时背景加深 8% + 阴影加深 + 上移 2px */
   .signature::after {
     content: "";
     position: absolute;
@@ -124,8 +111,8 @@
   /* ================= 点击后：“命”字缓慢放大 ================= */
   .ming-zoom {
     position: absolute;
-    right: 10.2%;
-    bottom: 39%;
+    right: 7.2%;
+    bottom: 34.5%;
     z-index: 20;
 
     font-family: "Kaiti SC", "STKaiti", "KaiTi", cursive;
@@ -143,8 +130,8 @@
     pointer-events: none;
   }
 
-  #page1.leaving .poster-bg {
-    transform: scale(1.1);
+  #page1.leaving .poster-wrap {
+    transform: translateX(-3%) scale(1.08);
   }
 
   #page1.leaving .ming-zoom {
@@ -194,17 +181,21 @@
 
 <div class="stage">
 
-  <!-- 第一页：背景图 + 悬停署名 + 点击命放大 -->
+  <!-- 第一页 -->
   <section id="page1">
-    <div class="poster-bg">
-      <img src="poster.jpg" alt="活在春日里" />
-      <div class="cover-old-sign"></div>
+    <div class="poster-wrap">
+      <!-- 你刚发的这张图，命名为 poster.jpg 上传到同一目录 -->
+      <img src="./poster.jpg" alt="活在春日里" />
+
+      <!-- @秋水剑 悬停与点击感应区 -->
       <span class="signature" id="enterNext">@秋水剑</span>
+
+      <!-- 点击后放大的“命” -->
       <span class="ming-zoom">命</span>
     </div>
   </section>
 
-  <!-- 第二页：跳转后的界面 -->
+  <!-- 第二页 -->
   <section id="page2">
     <h1>欢迎进入下一幕</h1>
     <p>你可以把这里替换成下一个界面内容</p>
